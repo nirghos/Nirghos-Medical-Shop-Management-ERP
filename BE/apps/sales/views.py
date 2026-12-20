@@ -111,7 +111,7 @@ def pos_search(request):
         blist = [{"id": str(b.pk), "batch_no": b.batch_no, "expiry_date": b.expiry_date, "qty": b.qty, "mrp": b.mrp, "rate": min(D(b.sale_rate) or D(b.mrp), D(b.mrp)),
                   "near_expiry": b.days_to_expiry <= business.near_expiry_days, "rack": b.rack} for b in batches[:8]]
         out.append({"id": str(m.pk), "name": str(m), "generic_name": m.generic_name, "sku": m.sku, "barcode": m.barcode, "schedule": m.schedule,
-                    "restricted": m.restricted, "gst_rate": m.gst_rate, "mrp": m.mrp, "rack": m.rack_location, "available": sum(b["qty"] for b in blist) if len(blist) < 8
+                    "dosage_form": m.dosage_form, "restricted": m.restricted, "gst_rate": m.gst_rate, "mrp": m.mrp, "rack": m.rack_location, "available": sum(b["qty"] for b in blist) if len(blist) < 8
                     else batches.aggregate(s=Sum("qty"))["s"], "batches": blist, "cold_storage": m.cold_storage})
     return Response({"results": out})
 

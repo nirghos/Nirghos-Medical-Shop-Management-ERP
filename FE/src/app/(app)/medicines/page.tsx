@@ -1,6 +1,7 @@
 "use client";
 
 import { Upload } from "lucide-react";
+import MedArt from "@/components/common/MedArt";
 import Link from "next/link";
 import { CrudPage } from "@/components/tables/CrudPage";
 import type { FieldDef } from "@/components/forms/FormBuilder";
@@ -43,7 +44,7 @@ export default function MedicinesPage() {
       title="Medicine master" subtitle="All medicines you stock, with GST, schedule and pricing" endpoint="medicines" module="medicines" wideForm formSize="xl" createLabel="Add medicine"
       headerActions={<Link href="/medicines/import" className="inline-flex items-center gap-2 rounded-[10px] border border-slate-300 bg-white px-3 py-2 text-sm font-semibold hover:border-brand-500"><Upload className="h-4 w-4" /> Import</Link>}
       columns={[
-        { key: "name", label: "Medicine" }, { key: "strength", label: "Strength" }, { key: "dosage_form", label: "Form" }, { key: "category", label: "Category" },
+        { key: "name", label: "Medicine", render: (r) => (<span className="flex items-center gap-3"><MedArt form={String(r.dosage_form ?? "")} name={String(r.name ?? "")} size={36} /><span className="min-w-0"><span className="block font-medium">{String(r.name ?? "")}</span><span className="block text-xs text-slate-500">{String(r.strength ?? "") || String(r.generic_name ?? "")}</span></span></span>) }, { key: "dosage_form", label: "Form" }, { key: "category", label: "Category" },
         { key: "manufacturer", label: "Manufacturer" }, { key: "schedule", label: "Schedule", kind: "badge" }, { key: "gst_rate", label: "GST %" },
         { key: "mrp", label: "MRP", render: (r) => money(r.mrp) }, { key: "stock", label: "In stock" }, { key: "status", label: "Status", kind: "badge" },
       ]}

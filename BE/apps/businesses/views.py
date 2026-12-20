@@ -22,7 +22,7 @@ def business_settings(request):
     """Business profile + general / POS / notification settings (singleton per tenant)."""
     business = get_business(request)
     if request.method == "GET":
-        if not (user_has_permission(request.user, "settings", "view") or user_has_permission(request.user, "dashboard", "view")):
+        if not (user_has_permission(request.user, "settings", "view") or user_has_permission(request.user, "dashboard", "view") or user_has_permission(request.user, "pos", "view") or user_has_permission(request.user, "sales", "view")):
             raise PermissionDenied()
         return Response(BusinessSerializer(business, context={"request": request}).data)
     if not user_has_permission(request.user, "settings", "edit"):

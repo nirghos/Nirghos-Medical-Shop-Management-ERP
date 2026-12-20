@@ -49,8 +49,55 @@ MEDS = [  # name, generic, strength, form, category, manufacturer, mrp, cost, gs
     ("Insulin Glargine", "Insulin Glargine", "100IU/ml", "Injection", "Diabetes Care", "Sanofi", 640, 520, 5, "H", 10),
     ("Digital Thermometer", "", "", "Other", "Devices & Equipment", "Dr. Morepen", 220, 140, 18, "none", 10),
     ("Surgical Mask", "", "3-ply", "Other", "Surgicals", "Venus", 10, 5, 5, "none", 100),
+    ("Pantocid DSR", "Pantoprazole + Domperidone", "40mg", "Capsule", "Capsules", "Sun Pharma", 188, 126, 12, "H", 25),
+    ("Montair LC", "Montelukast + Levocetirizine", "10mg", "Tablet", "Tablets", "Cipla", 215, 150, 12, "H", 20),
+    ("Telma 40", "Telmisartan", "40mg", "Tablet", "Cardiac", "Lupin", 148, 98, 12, "H", 25),
+    ("Ecosprin 75", "Aspirin", "75mg", "Tablet", "Cardiac", "USV", 5, 3, 12, "none", 80),
+    ("Rosuvastatin", "Rosuvastatin", "10mg", "Tablet", "Cardiac", "Torrent", 210, 140, 12, "H", 20),
+    ("Metformin SR", "Metformin", "1000mg", "Tablet", "Diabetes Care", "USV", 68, 44, 12, "H", 30),
+    ("Janumet", "Sitagliptin + Metformin", "50/500mg", "Tablet", "Diabetes Care", "Sanofi", 352, 270, 12, "H", 10),
+    ("Thyronorm", "Thyroxine", "50mcg", "Tablet", "Tablets", "Abbott", 185, 130, 12, "H", 15),
+    ("Combiflam", "Ibuprofen + Paracetamol", "400/325mg", "Tablet", "Tablets", "Sanofi", 44, 29, 12, "none", 60),
+    ("Crocin Advance", "Paracetamol", "500mg", "Tablet", "Tablets", "GSK", 20, 13, 12, "none", 60),
+    ("Sinarest", "Paracetamol + Phenylephrine", "", "Tablet", "Tablets", "Centaur", 58, 38, 12, "none", 40),
+    ("Allegra 120", "Fexofenadine", "120mg", "Tablet", "Tablets", "Sanofi", 205, 140, 12, "none", 20),
+    ("Limcee", "Vitamin C", "500mg", "Tablet", "Vitamins & Supplements", "Abbott", 25, 15, 12, "none", 50),
+    ("Shelcal 500", "Calcium + Vitamin D3", "500mg", "Tablet", "Vitamins & Supplements", "Torrent", 128, 88, 12, "none", 30),
+    ("Neurobion Forte", "Vitamin B Complex", "", "Tablet", "Vitamins & Supplements", "P&G", 36, 24, 12, "none", 50),
+    ("Revital H", "Multivitamin", "", "Capsule", "Vitamins & Supplements", "Sun Pharma", 355, 260, 12, "none", 20),
+    ("Zincovit", "Multivitamin + Zinc", "", "Tablet", "Vitamins & Supplements", "Apex", 105, 72, 12, "none", 30),
+    ("Digene Gel", "Antacid", "200ml", "Syrup", "Syrups & Suspensions", "Abbott", 118, 80, 12, "none", 20),
+    ("Benadryl Syrup", "Diphenhydramine", "150ml", "Syrup", "Syrups & Suspensions", "J&J", 125, 86, 12, "none", 20),
+    ("Ascoril LS", "Levosalbutamol + Ambroxol", "100ml", "Syrup", "Syrups & Suspensions", "Glenmark", 128, 90, 12, "H", 20),
+    ("Zerodol-SP", "Aceclofenac + Paracetamol + Serratiopeptidase", "", "Tablet", "Tablets", "Ipca", 110, 74, 12, "H", 25),
+    ("Moov Cream", "Pain Relief", "50g", "Cream", "Ointments & Creams", "Reckitt", 160, 112, 12, "none", 20),
+    ("Soframycin Skin Cream", "Framycetin", "30g", "Cream", "Ointments & Creams", "Sanofi", 56, 38, 12, "none", 20),
+    ("Candid Cream", "Clotrimazole", "15g", "Cream", "Ointments & Creams", "Glenmark", 98, 66, 12, "none", 15),
+    ("Otrivin Nasal Drops", "Xylometazoline", "10ml", "Drops", "Drops", "GSK", 78, 54, 12, "none", 20),
+    ("Refresh Tears Eye Drops", "Carboxymethylcellulose", "10ml", "Drops", "Drops", "Allergan", 142, 100, 12, "none", 15),
+    ("Ciplox Eye Drops", "Ciprofloxacin", "10ml", "Drops", "Drops", "Cipla", 62, 42, 12, "H", 15),
+    ("Asthalin Inhaler", "Salbutamol", "100mcg", "Inhaler", "Tablets", "Cipla", 165, 118, 12, "H", 15),
+    ("Electral ORS", "Oral Rehydration Salts", "21.8g", "Powder", "Personal Care", "FDC", 22, 14, 5, "none", 60),
+    ("Glucon-D", "Glucose", "450g", "Powder", "Personal Care", "Zydus", 175, 128, 12, "none", 15),
+    ("Cerelac Wheat", "Infant Cereal", "300g", "Powder", "Baby Care", "Nestle", 268, 215, 18, "none", 15),
+    ("Digital BP Monitor", "", "", "Other", "Devices & Equipment", "Omron", 1850, 1380, 18, "none", 3),
+    ("Glucometer Strips", "", "50 strips", "Other", "Devices & Equipment", "Accu-Chek", 950, 760, 12, "none", 5),
+    ("Crepe Bandage", "", "6 inch", "Other", "Surgicals", "Dynaplast", 78, 48, 12, "none", 20),
+    ("Sanitary Pads", "", "XL 20s", "Other", "Personal Care", "Whisper", 185, 142, 12, "none", 20),
+    ("Hand Sanitizer", "Isopropyl Alcohol", "200ml", "Lotion", "Personal Care", "Dettol", 112, 78, 18, "none", 25),
 ]
-CUSTOMERS = ["Ramesh Patel", "Sunita Shah", "Kiran Mehta", "Hetal Desai", "Mahesh Joshi", "Nirali Trivedi", "Jayesh Modi", "Priya Parikh"]
+CUSTOMERS = ["Ramesh Patel", "Sunita Shah", "Kiran Mehta", "Hetal Desai", "Mahesh Joshi", "Nirali Trivedi", "Jayesh Modi", "Priya Parikh", "Dhruv Amin", "Bhavna Raval", "Chirag Thakkar", "Falguni Pandya", "Harsh Vyas", "Meena Bhatt"]
+
+
+def _backdate(inv, day):
+    """Give a back-dated demo invoice a believable time of day instead of 'now'."""
+    from datetime import datetime, time
+    from apps.sales.models import SalesInvoice
+    t = time(random.randint(9, 20), random.randint(0, 59))
+    ts = timezone.make_aware(datetime.combine(day, t))
+    if ts > timezone.now():
+        ts = timezone.now() - timedelta(minutes=random.randint(5, 240))
+    SalesInvoice.objects.filter(pk=inv.pk).update(created_at=ts)
 
 
 class Command(BaseCommand):
@@ -97,12 +144,12 @@ class Command(BaseCommand):
                 for n, r, c in [("Dr. Anil Mehta", "G-23455", "Mehta Clinic"), ("Dr. Shweta Desai", "G-31872", "Desai Health Care"), ("Dr. Kunal Shah", "G-40221", "City Hospital")]]
         req = SimpleNamespace(user=owner)
         for k, br in enumerate([main, second]):
-            for n in range(8):
-                bill = PurchaseBill.objects.create(business=b, branch=br, entry_no=f"PB-{br.code}{n:03d}", supplier=sups[n % 3], bill_no=f"INV-{random.randint(1000, 9999)}", bill_date=today - timedelta(days=45 - n * 3),
+            for n in range(10):
+                bill = PurchaseBill.objects.create(business=b, branch=br, entry_no=f"PB-{br.code}{n:03d}", supplier=sups[n % 3], bill_no=f"INV-{random.randint(1000, 9999)}", bill_date=today - timedelta(days=29 - n * 3),
                                                    status="posted", posted_by=owner, posted_at=timezone.now())
-                for m in meds[n::8]:
-                    exp_days = random.choice([20, 45, 75, 150, 300, 500, 700])
-                    qty = random.randint(60, 240) if m.min_stock > 5 else 20
+                for m in meds[n::10]:
+                    exp_days = random.choice([25, 50, 80, 150, 300, 420, 540, 700]) if random.random() < 0.35 else random.choice([300, 420, 540, 700])
+                    qty = random.randint(120, 320) if m.min_stock >= 30 else (random.randint(40, 100) if m.min_stock >= 10 else 12)
                     batch = Batch.objects.create(business=b, branch=br, medicine=m, batch_no=f"{m.name[:2].upper()}{random.randint(100, 999)}{n}", mfg_date=today - timedelta(days=200),
                                                  expiry_date=today + timedelta(days=exp_days), mrp=m.mrp, purchase_rate=m.purchase_price, sale_rate=m.mrp, supplier=bill.supplier, rack=m.rack_location)
                     move_stock(batch, qty, "purchase", ref_no=bill.entry_no, note=str(bill.supplier))
@@ -111,7 +158,7 @@ class Command(BaseCommand):
                                                 total=round(qty * m.purchase_price * (1 + float(m.gst_rate) / 100), 2), batch=batch)
                 items = bill.items.all()
                 bill.subtotal = bill.taxable = sum(i.taxable for i in items); bill.tax = sum(i.tax for i in items)
-                bill.total = round(bill.taxable + bill.tax); bill.paid_amount = bill.total if n % 2 == 0 else 0; bill.payment_status = "paid" if n % 2 == 0 else "unpaid"
+                bill.total = round(bill.taxable + bill.tax); bill.paid_amount = bill.total if n < 8 else 0; bill.payment_status = "paid" if n < 8 else "unpaid"
                 bill.save()
         # expired batch for demo
         Batch.objects.create(business=b, branch=main, medicine=meds[6], batch_no="CT-EXP1", expiry_date=today - timedelta(days=12), mrp=22, purchase_rate=12, sale_rate=22, qty=40, supplier=sups[0])
@@ -125,21 +172,61 @@ class Command(BaseCommand):
         # 30 days of sales (OTC only; restricted items sold via prescription at the end)
         otc = [m for m in meds if m.schedule == "none" and "Insulin" not in m.name]
         for day in range(30, -1, -1):
-            for _ in range(random.randint(4, 12)):
-                lines = [{"medicine": str(m.pk), "qty": random.randint(1, 4)} for m in random.sample(otc, random.randint(1, 4))]
+            for _ in range(random.randint(14, 30) if day else 9):
+                lines = [{"medicine": str(m.pk), "qty": random.randint(1, 3)} for m in random.sample(otc, random.randint(1, 5))]
                 pay = random.choice(["cash", "cash", "upi", "upi", "card"])
                 try:
                     inv = create_invoice(req, random.choice([main, main, second]), {"items": lines, "payments": [{"mode": pay, "amount": 0}] if False else [], "customer_name": "Walk-in customer"})
                 except Exception as e:  # noqa
                     continue
                 inv.invoice_date = today - timedelta(days=day)
+                _backdate(inv, inv.invoice_date)
                 inv.payment_mode = pay
                 inv.save(update_fields=["invoice_date", "payment_mode"])
                 inv.payments.update(mode=pay)
         create_invoice(req, main, {"items": [{"medicine": str(meds[2].pk), "qty": 10}, {"medicine": str(meds[12].pk), "qty": 5}], "prescription": str(rx.pk), "customer": str(custs[0].pk),
                                    "payments": [{"mode": "upi", "amount": 700}]})
-        ec = ExpenseCategory.objects.filter(business=b)
-        for d in range(0, 28, 4):
-            Expense.objects.create(business=b, branch=main, category=random.choice(list(ec)), date=today - timedelta(days=d), amount=random.choice([1500, 3200, 800, 12000]), payee="Vendor")
+        pharm = User.objects.get(username="pharmacist")
+        restricted = [m for m in meds if m.schedule == "H1"] * 2 + [m for m in meds if m.schedule == "H" and m.min_stock >= 20]
+        for i in range(7):
+            m = restricted[i % len(restricted)]; cu = custs[i + 1]; dc = docs[i % 3]; d = random.randint(1, 20)
+            rxi = Prescription.objects.create(business=b, branch=main, number=f"RX-{i + 3:05d}", patient_name=cu.name, patient_age=random.randint(24, 71), customer=cu, doctor=dc,
+                                              prescription_date=today - timedelta(days=d + 1), status="verified", verified_by=pharm, verified_at=timezone.now())
+            PrescriptionItem.objects.create(prescription=rxi, medicine=m, medicine_name=m.name, qty=12, dosage="1-0-1", duration="6 days")
+            try:
+                inv = create_invoice(req, main, {"items": [{"medicine": str(m.pk), "qty": random.randint(4, 10)}], "prescription": str(rxi.pk), "customer": str(cu.pk), "payments": []})
+                inv.invoice_date = today - timedelta(days=d); inv.save(update_fields=["invoice_date"]); _backdate(inv, inv.invoice_date)
+            except Exception as e:  # noqa
+                self.stdout.write(f"rx sale skipped: {e}")
+        ec = {e.name: e for e in ExpenseCategory.objects.filter(business=b)}
+        for head, amt, d in [("Rent", 12000, 24), ("Salaries & wages", 24000, 20), ("Electricity", 3400, 14), ("Transport", 1800, 9), ("Miscellaneous", 900, 4), ("Packaging", 1250, 2), ("Marketing", 2000, 11)]:
+            Expense.objects.create(business=b, branch=main, category=ec[head], date=today - timedelta(days=d), amount=amt, payee="Vendor")
         Payment.objects.create(business=b, branch=main, direction="out", supplier=sups[0], date=today - timedelta(days=5), amount=8000, mode="bank")
+        # a few workflow records through the real API (returns -> quarantine, transfer, stock adjustments) so those screens are not empty
+        from rest_framework.test import APIClient
+        from apps.sales.models import SalesInvoice
+        api = APIClient(HTTP_HOST="localhost"); api.force_authenticate(owner)
+        hdr = {"HTTP_X_BRANCH_ID": str(main.pk)}
+        recent = list(SalesInvoice.objects.filter(branch=main, status="final", customer_name="Walk-in customer").order_by("-invoice_date")[:40])
+        made = 0
+        for inv in recent:
+            if made >= 3:
+                break
+            si = inv.items.first()
+            if not si or si.qty < 1:
+                continue
+            r = api.post("/api/v1/sales-returns/create/", {"invoice": str(inv.pk), "items": [{"sale_item": str(si.pk), "qty": 1}], "reason": ["Wrong Item", "Damaged Pack", "Customer Return"][made], "refund_mode": "cash"}, format="json", **hdr)
+            made += 1 if r.status_code < 300 else 0
+        sellable = list(Batch.objects.filter(branch=main, qty__gte=150, expiry_date__gt=today + timedelta(days=200)).select_related("medicine")[:3])
+        if sellable:
+            r = api.post("/api/v1/transfers/", {"from_branch": str(main.pk), "to_branch": str(second.pk), "transfer_date": str(today - timedelta(days=3)),
+                                                "items": [{"batch": str(sellable[0].pk), "qty": 40}]}, format="json", **hdr)
+            if r.status_code < 300:
+                api.post(f"/api/v1/transfers/{r.json()['id']}/receive/", {}, format="json", **hdr)
+            if len(sellable) > 1:
+                api.post("/api/v1/transfers/", {"from_branch": str(main.pk), "to_branch": str(second.pk), "transfer_date": str(today), "items": [{"batch": str(sellable[1].pk), "qty": 25}]}, format="json", **hdr)
+            for i, bt in enumerate(sellable[1:3]):
+                r = api.post("/api/v1/stock-adjustments/", {"batch": str(bt.pk), "new_qty": bt.qty - 3, "reason": "count", "note": "Monthly physical stock count"}, format="json", **hdr)
+                if i == 0 and r.status_code < 300:
+                    api.post(f"/api/v1/stock-adjustments/{r.json()['id']}/approve/", {}, format="json", **hdr)
         self.stdout.write(self.style.SUCCESS("Demo ready.\n  Super admin: superadmin / Super@12345\n  Owner: owner / Owner@123   Pharmacist: pharmacist / Pharma@123   Cashier: cashier / Cashier@123"))

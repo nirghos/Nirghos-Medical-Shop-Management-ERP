@@ -1,5 +1,6 @@
 "use client";
 
+import MedArt from "@/components/common/MedArt";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, ArrowLeft, Banknote, CreditCard, Minus, Pause, Pill, Play, Plus, QrCode, Search, ShieldAlert, Trash2, UserRound, Wallet, X } from "lucide-react";
 import Image from "next/image";
@@ -15,7 +16,7 @@ import { useAuth } from "@/store/auth";
 import type { Paginated, Row } from "@/types";
 
 interface PBatch { id: string; batch_no: string; expiry_date: string; qty: number; mrp: number; rate: number; near_expiry: boolean; rack: string }
-interface PMed { id: string; name: string; generic_name: string; sku: string; barcode: string; schedule: string; restricted: boolean; gst_rate: number; mrp: number; rack: string; available: number; batches: PBatch[]; cold_storage: boolean }
+interface PMed { id: string; name: string; generic_name: string; sku: string; barcode: string; schedule: string; dosage_form?: string; restricted: boolean; gst_rate: number; mrp: number; rack: string; available: number; batches: PBatch[]; cold_storage: boolean }
 interface Line { key: string; med: PMed; qty: number; batch: string; disc: number }
 
 const lineRate = (l: Line) => (l.batch ? l.med.batches.find((b) => b.id === l.batch)?.rate : l.med.batches[0]?.rate) ?? l.med.mrp;
@@ -127,13 +128,13 @@ export default function PosPage() {
           <div className="mt-3 min-h-0 flex-1 overflow-y-auto pr-1">
             {results.isLoading ? <Spinner /> : !results.data?.length ? <div className="py-16 text-center text-slate-500">No medicine found for “{q}”.</div> : (
               <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-                {results.data.map((m) => {
+                {[...results.data].sort((a, b) => Number(b.available > 0) - Number(a.available > 0)).map((m) => {
                   const b = m.batches[0]; const days = b ? Math.ceil((new Date(b.expiry_date).getTime() - Date.now()) / 86400000) : 0;
                   return (
                     <button key={m.id} onClick={() => add(m)} disabled={m.available <= 0}
                       className="group rounded-xl border border-slate-200 p-3 text-left transition hover:-translate-y-0.5 hover:border-brand-500 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700">
                       <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0"><div className="truncate font-semibold text-navy dark:text-white">{m.name}</div><div className="truncate text-xs text-slate-500">{m.generic_name || m.sku}</div></div>
+                        <div className="flex min-w-0 items-center gap-2.5"><MedArt form={m.dosage_form} name={m.name} size={40} /><div className="min-w-0"><div className="truncate font-semibold text-navy dark:text-white">{m.name}</div><div className="truncate text-xs text-slate-500">{m.generic_name || m.sku}</div></div></div>
                         {m.schedule !== "none" && <Badge tone={m.schedule === "H" ? "amber" : "red"} dot={false}>Sch {m.schedule}</Badge>}
                       </div>
                       <div className="mt-2 flex items-end justify-between">
