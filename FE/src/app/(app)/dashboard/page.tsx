@@ -3,7 +3,7 @@
 import { AlertTriangle, ArrowRight, Boxes, CalendarClock, IndianRupee, Pill, ReceiptText, ShoppingCart, TrendingUp, Truck, Users } from "lucide-react";
 import Link from "next/link";
 import { Bars, Donut, TrendArea } from "@/components/common/charts";
-import { Badge, Card, CardHeader, EmptyState, ErrorState, PageHeader, Spinner, StatCard } from "@/components/common/ui";
+import { Badge, Card, CardHeader, EmptyState, ErrorState, Spinner, StatCard } from "@/components/common/ui";
 import { NoAccess } from "@/components/tables/CrudPage";
 import { useGet } from "@/hooks/useGet";
 import { compact, daysTone, errorMessage, expiryLabel, fmtDate, fmtTime, money, pretty } from "@/lib/utils";
@@ -40,9 +40,27 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title={`${greet}, ${user?.first_name || user?.username} 👋`} subtitle="Here is how your pharmacy is doing today." actions={can("pos", "create") ? (
-        <Link href="/pos" className="inline-flex items-center gap-2 rounded-[10px] bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-700"><ShoppingCart className="h-4 w-4" /> New bill</Link>
-      ) : undefined} />
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#142B4A] via-[#1D3A63] to-[#0D9668] p-6 text-white shadow-lg sm:p-7">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10" />
+        <div className="pointer-events-none absolute -bottom-20 right-40 h-48 w-48 rounded-full bg-emerald-300/15" />
+        <svg className="pointer-events-none absolute right-6 top-1/2 hidden h-40 w-40 -translate-y-1/2 opacity-90 lg:block" viewBox="0 0 160 160" aria-hidden>
+          <rect x="28" y="62" width="92" height="40" rx="20" transform="rotate(-35 74 82)" fill="#fff" />
+          <path d="M74 62h26a20 20 0 0 1 0 40H74z" transform="rotate(-35 74 82)" fill="#2FD3A0" />
+          <circle cx="122" cy="118" r="20" fill="#fff" opacity=".95" /><path d="M112 118h20" stroke="#0D9668" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="40" cy="36" r="12" fill="#2FD3A0" opacity=".9" /><path d="M40 30v12M34 36h12" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+        <div className="relative max-w-2xl">
+          <p className="text-sm text-emerald-100/90">{new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
+          <h1 className="mt-1 text-2xl font-bold sm:text-3xl">{greet}, {user?.first_name || user?.username} 👋</h1>
+          <p className="mt-1 text-sm text-slate-200">Today: <b className="text-white">{money(data.today.sales)}</b> from {data.today.invoices} bills · {inv.near_expiry} batches near expiry · {inv.low_stock} items low on stock</p>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            {can("pos", "create") && <Link href="/pos" className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#142B4A] shadow-sm transition hover:-translate-y-0.5"><ShoppingCart className="h-4 w-4" /> New bill</Link>}
+            {can("purchases", "create") && <Link href="/purchases" className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold ring-1 ring-white/25 backdrop-blur transition hover:bg-white/25"><Truck className="h-4 w-4" /> Purchase entry</Link>}
+            {can("medicines", "view") && <Link href="/medicines" className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold ring-1 ring-white/25 backdrop-blur transition hover:bg-white/25"><Pill className="h-4 w-4" /> Medicines</Link>}
+            <Link href="/batches/expiry" className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold ring-1 ring-white/25 backdrop-blur transition hover:bg-white/25"><CalendarClock className="h-4 w-4" /> Expiry</Link>
+          </div>
+        </div>
+      </section>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Today's sales" value={money(data.today.sales)} hint={`${data.today.invoices} bills`} icon={<IndianRupee />} tone="navy" />

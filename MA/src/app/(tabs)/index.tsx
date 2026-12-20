@@ -24,23 +24,27 @@ export default function Home() {
   const max = Math.max(1, ...(q.data?.data.trend.slice(-7).map((t) => Number(t.sales)) ?? [1]));
   return (
     <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 16, gap: 14 }} refreshControl={<RefreshControl refreshing={q.isRefetching} onRefresh={async () => { await q.refetch(); }} />}>
-      <View>
-        <Text style={{ color: C.muted }}>{hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening"}</Text>
-        <Text style={{ fontSize: 24, fontWeight: "800", color: C.navy }}>{user?.first_name || user?.username}</Text>
+      <View style={{ backgroundColor: C.navy, borderRadius: 22, padding: 18, overflow: "hidden" }}>
+        <View style={{ position: "absolute", right: -40, top: -40, width: 160, height: 160, borderRadius: 80, backgroundColor: "rgba(255,255,255,0.08)" }} />
+        <View style={{ position: "absolute", right: 30, bottom: -60, width: 120, height: 120, borderRadius: 60, backgroundColor: "rgba(47,211,160,0.18)" }} />
+        <Text style={{ color: "#A7F3D0", fontSize: 12 }}>{new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short" })}</Text>
+        <Text style={{ color: "#fff", fontSize: 22, fontWeight: "800", marginTop: 2 }}>{hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening"}, {user?.first_name || user?.username} 👋</Text>
+        {can("dashboard") && q.data && <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8, marginTop: 10 }}>
+          <Text style={{ color: "#fff", fontSize: 30, fontWeight: "800" }}>{money(q.data.data.today.sales)}</Text>
+          <Text style={{ color: "#CBD5E1", marginBottom: 5 }}>today · {q.data.data.today.invoices} bills</Text></View>}
         {user && user.branches.length > 1 && user.is_admin && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 8 }}>
-            {user.branches.map((b) => <Pressable key={b.id} onPress={() => { setBranch(b.id); q.refetch(); }} style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, marginRight: 8, backgroundColor: branchId === b.id ? C.navy : "#fff", borderWidth: 1, borderColor: C.border }}><Text style={{ color: branchId === b.id ? "#fff" : C.navy, fontWeight: "600" }}>{b.name}</Text></Pressable>)}
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 12 }}>
+            {user.branches.map((b) => <Pressable key={b.id} onPress={() => { setBranch(b.id); q.refetch(); }} style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, marginRight: 8, backgroundColor: branchId === b.id ? C.emerald : "rgba(255,255,255,0.12)" }}><Text style={{ color: "#fff", fontWeight: "600", fontSize: 12 }}>{b.name}</Text></Pressable>)}
           </ScrollView>
         )}
-      </View>
-
-      <View style={{ flexDirection: "row", gap: 10 }}>
-        {[["New sale", "cart", "/sale/new", true], ["Scan", "barcode", "/scan", false], ["Expiry", "calendar", "/expiry", false], ["Medicines", "medkit", "/stock", false]].map(([label, ic, to, primary]) => (
-          <Pressable key={String(label)} onPress={() => router.push(to as never)} style={{ flex: 1, alignItems: "center", gap: 6, paddingVertical: 12, borderRadius: 14, backgroundColor: primary ? C.emerald : "#fff", borderWidth: 1, borderColor: C.border }} accessibilityRole="button" accessibilityLabel={String(label)}>
-            <Ionicons name={ic as keyof typeof Ionicons.glyphMap} size={22} color={primary ? "#fff" : C.navy} />
-            <Text style={{ fontSize: 12, fontWeight: "700", color: primary ? "#fff" : C.navy }}>{String(label)}</Text>
-          </Pressable>
-        ))}
+        <View style={{ flexDirection: "row", gap: 8, marginTop: 16 }}>
+          {[["New sale", "cart", "/sale/new", true], ["Scan", "barcode", "/scan", false], ["Expiry", "calendar", "/expiry", false], ["Stock", "medkit", "/stock", false]].map(([label, ic, to, primary]) => (
+            <Pressable key={String(label)} onPress={() => router.push(to as never)} style={({ pressed }) => ({ flex: 1, alignItems: "center", gap: 6, paddingVertical: 12, borderRadius: 14, backgroundColor: primary ? C.emerald : "rgba(255,255,255,0.12)", opacity: pressed ? 0.8 : 1 })} accessibilityRole="button" accessibilityLabel={String(label)}>
+              <Ionicons name={ic as keyof typeof Ionicons.glyphMap} size={22} color="#fff" />
+              <Text style={{ fontSize: 12, fontWeight: "700", color: "#fff" }}>{String(label)}</Text>
+            </Pressable>
+          ))}
+        </View>
       </View>
 
       {!can("dashboard") ? <Card><Text style={{ color: C.muted }}>Use the tabs below to bill, scan and check stock.</Text></Card> : q.isLoading ? <Loading /> : q.isError || !q.data ? <ErrorBox text={errorMessage(q.error)} onRetry={() => q.refetch()} /> : (

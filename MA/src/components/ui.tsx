@@ -42,14 +42,15 @@ export function OfflineBanner({ at }: { at?: string }) {
 export function Stat({ label, value, hint, icon, color = C.emerald }: { label: string; value: string | number; hint?: string; icon: keyof typeof Ionicons.glyphMap; color?: string }) {
   return (
     <View style={[s.card, { flex: 1, minWidth: "46%", padding: 14 }]}>
-      <View style={{ flexDirection: "row", justifyContent: "space-between" }}><Text style={{ color: C.muted, fontSize: 12 }}>{label}</Text><Ionicons name={icon} size={18} color={color} /></View>
-      <Text style={{ color: C.navy, fontSize: 22, fontWeight: "800", marginTop: 6 }}>{value}</Text>
+      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Text style={{ color: C.muted, fontSize: 12, fontWeight: "600" }}>{label}</Text>
+        <View style={{ width: 32, height: 32, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: color + "1A" }}><Ionicons name={icon} size={17} color={color} /></View></View>
+      <Text style={{ color: C.navy, fontSize: 22, fontWeight: "800", marginTop: 4 }}>{value}</Text>
       {hint ? <Text style={{ color: C.muted, fontSize: 11, marginTop: 2 }}>{hint}</Text> : null}
     </View>
   );
 }
 const s = StyleSheet.create({
-  card: { backgroundColor: C.card, borderRadius: R.card, borderWidth: 1, borderColor: C.border, padding: 14 },
+  card: { backgroundColor: C.card, borderRadius: R.card, borderWidth: 1, borderColor: C.border, padding: 14, shadowColor: "#142B4A", shadowOpacity: 0.06, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
   btn: { minHeight: 48, borderRadius: R.btn, paddingHorizontal: 18, alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 8 },
   btnText: { fontWeight: "700", fontSize: 15 },
   inputWrap: { flexDirection: "row", alignItems: "center", gap: 8, backgroundColor: "#fff", borderWidth: 1, borderColor: C.border, borderRadius: R.input, paddingHorizontal: 12, minHeight: 48 },
