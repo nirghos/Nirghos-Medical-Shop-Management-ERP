@@ -1,0 +1,16 @@
+# dependencies and build output
+/node_modules
+/.next/
+/out/
+/build
+/coverage
+*.tsbuildinfo
+next-env.d.ts
+# logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+# env (only the example is committed) and Vercel link
+.env*
+!.env.example
+.vercel

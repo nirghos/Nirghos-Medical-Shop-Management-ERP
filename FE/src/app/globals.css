@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Nirghos Medical palette: Deep Navy #142B4A, Emerald #0D9668, Soft Background #F5F8FC, Amber #F59E0B, Red #DC5252 */
+@theme inline {
+  --color-brand-50: #e6f6f0;
+  --color-brand-100: #ccede1;
+  --color-brand-200: #9edcc3;
+  --color-brand-300: #62c7a0;
+  --color-brand-400: #2fb283;
+  --color-brand-500: #14a574;
+  --color-brand-600: #0d9668;
+  --color-brand-700: #0a7c56;
+  --color-brand-800: #086345;
+  --color-brand-900: #064d36;
+  --color-navy: #142b4a;
+  --color-navy-700: #1d3a63;
+  --color-navy-900: #0d1e35;
+  --color-cream: #f5f8fc;
+  --color-cream-200: #e8eef7;
+  --font-sans: var(--font-inter), "Noto Sans Gujarati", system-ui, sans-serif;
+  --font-display: var(--font-inter), "Noto Sans Gujarati", system-ui, sans-serif;
+  --animate-fade: fade 0.18s ease-out;
+  --animate-pop: pop 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --animate-rise: rise 0.28s ease-out;
+  --animate-pulse-soft: pulse-soft 1.6s ease-in-out infinite;
+}
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pulse-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+body {
+  font-variant-numeric: tabular-nums;
+  @apply bg-cream text-slate-900 antialiased dark:bg-[#0b1624] dark:text-slate-100;
+}
+
+h1, h2, h3, .font-display { font-family: var(--font-display); }
+
+@layer components {
+  .input {
+    @apply w-full rounded-[10px] border border-slate-300 bg-white px-3 py-2 text-sm shadow-[0_1px_0_rgba(15,23,42,0.03)] outline-none transition
+      placeholder:text-slate-400 hover:border-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15
+      disabled:cursor-not-allowed disabled:opacity-60
+      dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-brand-400 hover:text-brand-700
+      dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300;
+  }
+  .chip-active {
+    @apply border-navy bg-navy text-white hover:text-white dark:border-brand-600 dark:bg-brand-600;
+  }
+  .label { @apply mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300; }
+}
+
+@layer base {
+  :focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }
+  .input:focus-visible { outline: none; }
+}
+
+.scrollbar-thin { scrollbar-width: thin; }
+.sidebar-scroll { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.15) transparent; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* thermal receipts / KOT: 58mm and 80mm */
+.receipt { font-family: ui-monospace, "Courier New", monospace; color: #000; background: #fff; }
+.receipt-80 { width: 80mm; }
+.receipt-58 { width: 58mm; font-size: 11px; }
+
+@media print {
+  body * { visibility: hidden !important; }
+  #printable, #printable * { visibility: visible !important; }
+  #printable { position: absolute; left: 0; top: 0; width: 100%; background: #fff; color: #000; padding: 16px; }
+  #printable.receipt { padding: 0 2mm; }
+  .no-print { display: none !important; }
+}
